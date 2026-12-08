@@ -1,4 +1,12 @@
 User-agent: *
-Disallow:
+# Route templates (/courses/$slug, /programs/$code, …) and "/&" appear as
+# strings in TanStack Start's inline hydration script; crawlers pick them up
+# as links and log them as 404s. "$" mid-pattern is literal in robots.txt.
+Disallow: /*$slug
+Disallow: /*%24slug
+Disallow: /*$code
+Disallow: /*%24code
+Disallow: /&$
+Disallow: /%26$
 
 Sitemap: https://ioe.santoshb.com.np/sitemap.xml
