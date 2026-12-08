@@ -20,6 +20,7 @@ export default [
       'prettier.config.js',
       'commitlint.config.js',
       'src/paraglide/**',
+      '.output/**',
     ],
   },
 ]
