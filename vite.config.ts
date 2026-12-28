@@ -87,6 +87,11 @@ const config = defineConfig({
         enabled: true,
         crawlLinks: true,
         autoSubfolderIndex: true,
+        // Parallel prerendering intermittently wrote an empty /colleges page.
+        concurrency: 1,
+        onSuccess: ({ page, html }) => {
+          if (!html) throw new Error(`Prerendered an empty page: ${page.path}`)
+        },
       },
       pages: [
         {

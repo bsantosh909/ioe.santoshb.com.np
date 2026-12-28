@@ -56,6 +56,7 @@ function programTabHead(code: string, tab: ProgramTab) {
         description:
           program.seoDescription ??
           m.seo_program_desc({
+            code: program.code,
             fullName: program.fullName,
             description: program.description,
           }),

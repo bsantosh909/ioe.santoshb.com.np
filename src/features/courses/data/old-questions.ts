@@ -2,18 +2,24 @@ import type { OldQuestionSet } from '#/features/courses/types'
 
 /**
  * Past board-exam question collections per course slug, linked from the
- * old-questions tab. Each entry is a public Google Drive PDF of compiled IOE
- * Examination Control Division papers, indexed by National College of
- * Engineering at https://digitalnce.com/ioe_questions/1stsem.php (imported
- * 2026-10-05). Year ranges and page counts were read from the PDFs themselves.
+ * old-questions tab. Each entry is a public PDF of compiled IOE Examination
+ * Control Division papers, from one of `OLD_QUESTION_SOURCES` (imported
+ * 2026-10-05, refreshed 2026-12-28). Year ranges and page counts were read
+ * from the PDFs themselves.
  *
  * `curriculum` follows the source's split: `new` is the 2080 revision, `old`
  * the previous curriculum. Placement (`year`/`part`) is where the source lists
  * the paper, which may differ from this course's own placement.
  */
-export const OLD_QUESTION_SOURCE = {
-  name: 'National College of Engineering',
-  url: 'https://digitalnce.com/ioe_questions/1stsem.php',
+export const OLD_QUESTION_SOURCES = {
+  nce: {
+    name: 'National College of Engineering',
+    url: 'https://digitalnce.com/ioe_questions/1stsem.php',
+  },
+  hcoe: {
+    name: 'Himalaya College of Engineering',
+    url: 'https://hcoe.edu.np/exams/old-questions',
+  },
 }
 
 export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
@@ -26,6 +32,28 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       programs: 'BEL',
       years: { from: 2083, to: 2083 },
       pages: 5,
+    },
+  ],
+  'advanced-electronics': [
+    {
+      url: 'https://api.hcoe.edu.np/uploads/7397f730-c123-4afd-98b9-5155608526f3.pdf',
+      source: 'hcoe',
+      curriculum: 'new',
+      year: 2,
+      part: 1,
+      programs: 'BEI',
+      years: { from: 2081, to: 2083 },
+      pages: 4,
+    },
+    {
+      url: 'https://api.hcoe.edu.np/uploads/c267e910-ed55-41c3-a44f-4324aa736214.pdf',
+      source: 'hcoe',
+      curriculum: 'old',
+      year: 2,
+      part: 2,
+      programs: 'BEX, BEI',
+      years: { from: 2071, to: 2083 },
+      pages: 37,
     },
   ],
   'advanced-java-programming': [
@@ -94,13 +122,13 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       pages: 29,
     },
     {
-      url: 'https://drive.google.com/file/d/1JzeHQSNjH7JeeLSu7v6CSe8JNVFFGK4-/view',
+      url: 'https://drive.google.com/file/d/10rKdZI18oD3LJ2TrHJnpKn1gewipG978/view',
       curriculum: 'old',
       year: 4,
       part: 1,
       programs: 'BEI',
-      years: { from: 2080, to: 2082 },
-      pages: 7,
+      years: { from: 2079, to: 2083 },
+      pages: 8,
     },
   ],
   'basic-electrical-and-electronics-engineering': [
@@ -202,13 +230,13 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
   ],
   'communication-english': [
     {
-      url: 'https://drive.google.com/file/d/1EZyET9Mkk4D8FptAphnOPJAYyBHyCGpj/view',
+      url: 'https://drive.google.com/file/d/1gacSOCiaRHJn9D0vheHqmQ7MzrCj0K6r/view',
       curriculum: 'new',
       year: 2,
       part: 1,
       programs: 'BCT, BEI',
-      years: { from: 2081, to: 2082 },
-      pages: 4,
+      years: { from: 2081, to: 2083 },
+      pages: 8,
     },
     {
       url: 'https://drive.google.com/file/d/1l-hyLPd5zBLpqGbnxw0xbpqPBc3B0-pp/view',
@@ -238,6 +266,15 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
   ],
   'communication-systems': [
     {
+      url: 'https://drive.google.com/file/d/1zgmJqRy0Zlvm3fPPuHq1ZjJibnC_pMnZ/view',
+      curriculum: 'new',
+      year: 3,
+      part: 2,
+      programs: 'BEI',
+      years: { from: 2083, to: 2083 },
+      pages: 1,
+    },
+    {
       url: 'https://drive.google.com/file/d/16e3PqOtukvWRAqupEdGz3n0PRKpYStNx/view',
       curriculum: 'old',
       year: 3,
@@ -245,6 +282,16 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       programs: 'BEI',
       years: { from: 2078, to: 2082 },
       pages: 9,
+    },
+    {
+      url: 'https://drive.google.com/file/d/1tOgNk_77g4Pq9pPplyFy36Nn5rqDumHC/view',
+      curriculum: 'old',
+      subject: 'Communication System I',
+      year: 3,
+      part: 2,
+      programs: 'BEX',
+      years: { from: 2068, to: 2080 },
+      pages: 18,
     },
   ],
   'computer-aided-civil-drawing': [
@@ -498,6 +545,16 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       programs: 'BCE',
       pages: 1,
     },
+    {
+      url: 'https://drive.google.com/file/d/1_2ZAAabLXpnXSvUsboJFPxEUV7NhK5Dh/view',
+      curriculum: 'old',
+      subject: 'Design of Steel and Timber Structure',
+      year: 3,
+      part: 2,
+      programs: 'BCE',
+      years: { from: 2068, to: 2082 },
+      pages: 34,
+    },
   ],
   'design-of-timber-and-masonry-structures': [
     {
@@ -509,15 +566,26 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       years: { from: 2082, to: 2082 },
       pages: 1,
     },
+    {
+      url: 'https://drive.google.com/file/d/1_2ZAAabLXpnXSvUsboJFPxEUV7NhK5Dh/view',
+      curriculum: 'old',
+      subject: 'Design of Steel and Timber Structure',
+      year: 3,
+      part: 2,
+      programs: 'BCE',
+      years: { from: 2068, to: 2082 },
+      pages: 34,
+    },
   ],
   'digital-logic': [
     {
-      url: 'https://drive.google.com/file/d/1PkmwLIio9LaPcNW3A-OEK2LyVp1HqYnL/view',
+      url: 'https://drive.google.com/file/d/1hd3S_4G3XQZPprxrVKGh-i6P_NuB9DMQ/view',
       curriculum: 'new',
       year: 1,
       part: 2,
-      programs: 'BEL',
-      pages: 4,
+      programs: 'BCT, BEI',
+      years: { from: 2081, to: 2083 },
+      pages: 5,
     },
     {
       url: 'https://drive.google.com/file/d/1IMkvnOO63-Qi7gbpa5F390OGNa3GcyKc/view',
@@ -540,21 +608,13 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
   ],
   'digital-signal-analysis-and-processing': [
     {
-      url: 'https://drive.google.com/file/d/1vaErecW8441J_O8HNnUsWQnmni5r2-yo/view',
+      url: 'https://drive.google.com/file/d/1XEHmPbEmobEm5_m2021DKuzt41qJlADr/view',
       curriculum: 'old',
       year: 4,
       part: 1,
       programs: 'BEI, BCT',
-      years: { from: 2066, to: 2082 },
-      pages: 30,
-    },
-    {
-      url: 'https://drive.google.com/file/d/1BSOhGLyNpT2Mud7RbN9L7kZ4xA5t9OQd/view',
-      curriculum: 'old',
-      year: 4,
-      part: 1,
-      programs: 'BEI, BCT',
-      pages: 27,
+      years: { from: 2066, to: 2083 },
+      pages: 31,
     },
   ],
   'digital-signal-processing-and-application': [
@@ -566,6 +626,16 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       programs: 'BEL',
       years: { from: 2082, to: 2082 },
       pages: 1,
+    },
+    {
+      url: 'https://drive.google.com/file/d/10IjErSU3DkOYU-zsxpMdXO13EfA0C_C7/view',
+      curriculum: 'old',
+      subject: 'Digital Signal Processing',
+      year: 4,
+      part: 2,
+      programs: 'BEX',
+      years: { from: 2069, to: 2081 },
+      pages: 17,
     },
   ],
   'discrete-structure': [
@@ -581,24 +651,24 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
   ],
   'distributed-systems': [
     {
-      url: 'https://drive.google.com/file/d/1pZYQ-vaOpmdLkMYBrI6pO9Rr7Iyjr8hh/view',
+      url: 'https://drive.google.com/file/d/1VFTdOXPzW7L8vuUetZ48mORARwFsuoAy/view',
       curriculum: 'old',
       year: 4,
       part: 1,
       programs: 'BCT',
-      years: { from: 2067, to: 2081 },
-      pages: 22,
+      years: { from: 2067, to: 2083 },
+      pages: 24,
     },
   ],
   'electric-circuit-i': [
     {
-      url: 'https://drive.google.com/file/d/1hHZGXZhbzETEHPpWOzdOOLwmqIrqrh1O/view',
+      url: 'https://drive.google.com/file/d/1GwmDIbG8TtauBNDDJUzkp8H1OPITe1Qj/view',
       curriculum: 'new',
       year: 1,
       part: 1,
       programs: 'BEL',
-      years: { from: 2082, to: 2082 },
-      pages: 8,
+      years: { from: 2081, to: 2083 },
+      pages: 10,
     },
   ],
   'electric-circuit-ii': [
@@ -613,6 +683,16 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
     },
   ],
   'electric-circuit-theory': [
+    {
+      url: 'https://drive.google.com/file/d/197UxZp38BKhHPHM0MkeTyjmia35rRE_b/view',
+      curriculum: 'new',
+      subject: 'Electrical Circuits and Machines',
+      year: 1,
+      part: 2,
+      programs: 'BCT, BEI',
+      years: { from: 2081, to: 2083 },
+      pages: 10,
+    },
     {
       url: 'https://drive.google.com/file/d/15xkX6imZxIqMqBUO5MgC7-PnEUAPaAOP/view',
       curriculum: 'old',
@@ -695,23 +775,35 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
   ],
   'electronics-circuits': [
     {
-      url: 'https://drive.google.com/file/d/1V-chWgz1JFccJugytidHoQOWlWx-_4_z/view',
+      url: 'https://drive.google.com/file/d/1qHW38FunQfE3xiBFQGQJFAIeCzAPXcuy/view',
       curriculum: 'new',
       year: 1,
       part: 2,
       programs: 'BEL',
-      pages: 4,
+      years: { from: 2081, to: 2083 },
+      pages: 6,
+    },
+  ],
+  'embedded-systems-design-using-arm-technology': [
+    {
+      url: 'https://drive.google.com/file/d/1X2tdLZY_upZWbRHxOrCNDlzcqBVKIAeY/view',
+      curriculum: 'new',
+      year: 3,
+      part: 1,
+      programs: 'BEI',
+      years: { from: 2082, to: 2083 },
+      pages: 2,
     },
   ],
   'energy-environment-and-society': [
     {
-      url: 'https://drive.google.com/file/d/1wYR6A1vnoUOfrSmqTeoWHOqoxtngy7YF/view',
+      url: 'https://drive.google.com/file/d/10emFyQEDf5BPFb4R-b_Bh9wB9XPZ_Vng/view',
       curriculum: 'old',
       year: 4,
       part: 1,
       programs: 'BEX, BCT',
-      years: { from: 2069, to: 2082 },
-      pages: 22,
+      years: { from: 2069, to: 2083 },
+      pages: 23,
     },
     {
       url: 'https://drive.google.com/file/d/1LrfBwVXSXOTpDhjTCD79B01hrL1ft5rA/view',
@@ -772,13 +864,13 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       pages: 11,
     },
     {
-      url: 'https://drive.google.com/file/d/1qOD5pzY9Gy_7rOLvX2-KajNcimp-vU6A/view',
+      url: 'https://drive.google.com/file/d/1G5YA4zHEUY-6EIo8qsfhWY8BRfllnzw-/view',
       curriculum: 'new',
       year: 1,
       part: 2,
       programs: 'BCE',
-      years: { from: 2082, to: 2082 },
-      pages: 10,
+      years: { from: 2081, to: 2083 },
+      pages: 13,
     },
   ],
   'engineering-drawing-i': [
@@ -846,6 +938,15 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       years: { from: 2081, to: 2082 },
       pages: 5,
     },
+    {
+      url: 'https://drive.google.com/file/d/1H5a-2VoPHMWoJpXhjzVtQ9G_O--8Aygq/view',
+      curriculum: 'old',
+      year: 2,
+      part: 1,
+      programs: 'BCE',
+      years: { from: 2059, to: 2083 },
+      pages: 29,
+    },
   ],
   'engineering-geology-ii': [
     {
@@ -856,6 +957,16 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       programs: 'BCE',
       years: { from: 2082, to: 2083 },
       pages: 4,
+    },
+    {
+      url: 'https://api.hcoe.edu.np/uploads/3e782a0c-cbcf-42be-b077-87119d58ef5f.pdf',
+      source: 'hcoe',
+      curriculum: 'old',
+      year: 2,
+      part: 2,
+      programs: 'BCE',
+      years: { from: 2069, to: 2083 },
+      pages: 29,
     },
   ],
   'engineering-hydrology': [
@@ -996,6 +1107,16 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       years: { from: 2082, to: 2083 },
       pages: 10,
     },
+    {
+      url: 'https://drive.google.com/file/d/1C0dD3l3-bDTto9B1Tc-f6snWQxelk3Zq/view',
+      curriculum: 'old',
+      subject: 'Surveying I',
+      year: 2,
+      part: 1,
+      programs: 'BCE',
+      years: { from: 2057, to: 2083 },
+      pages: 57,
+    },
   ],
   'engineering-survey-ii': [
     {
@@ -1006,6 +1127,16 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       programs: 'BCE',
       years: { from: 2081, to: 2082 },
       pages: 6,
+    },
+    {
+      url: 'https://drive.google.com/file/d/1E2aHlVMkJHp75k3CrCkoZehGstTZ4meI/view',
+      curriculum: 'old',
+      subject: 'Surveying II',
+      year: 2,
+      part: 2,
+      programs: 'BCE',
+      years: { from: 2065, to: 2082 },
+      pages: 40,
     },
   ],
   'engineering-thermodynamics-and-heat-transfer': [
@@ -1114,6 +1245,15 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       years: { from: 2075, to: 2082 },
       pages: 58,
     },
+    {
+      url: 'https://drive.google.com/file/d/1s_P-VxvbNEqvfa-fCtRdNinl8XkU_ixz/view',
+      curriculum: 'old',
+      year: 1,
+      part: 2,
+      programs: 'BCT, BEL, BEX',
+      years: { from: 2065, to: 2081 },
+      pages: 46,
+    },
   ],
   hydraulics: [
     {
@@ -1148,16 +1288,25 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
   ],
   'instrumentation-and-measurement': [
     {
-      url: 'https://drive.google.com/file/d/1cYlYefqqeZPTOmNieMM969WW86lS0bsh/view',
+      url: 'https://drive.google.com/file/d/1XjqnKEKPpEPDbq4DsYQ-lA3owxOBK1m7/view',
       curriculum: 'new',
       year: 2,
       part: 1,
       programs: 'BEL',
-      years: { from: 2081, to: 2082 },
-      pages: 2,
+      years: { from: 2081, to: 2083 },
+      pages: 4,
     },
   ],
   'instrumentation-i': [
+    {
+      url: 'https://drive.google.com/file/d/1_Gl0fM0Y2yk6RbONOsJWiTM22nMe16sP/view',
+      curriculum: 'new',
+      year: 2,
+      part: 2,
+      programs: 'BCT, BEI',
+      years: { from: 2082, to: 2083 },
+      pages: 2,
+    },
     {
       url: 'https://drive.google.com/file/d/1ZTLcRU4TKoaNGto-3CeTIU61V5DyGO1Q/view',
       curriculum: 'old',
@@ -1166,6 +1315,16 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       programs: 'BEI',
       years: { from: 2082, to: 2083 },
       pages: 30,
+    },
+    {
+      url: 'https://drive.google.com/file/d/1iRd-7T2tJAQugmZcFuh8xtku0RWPd_oF/view',
+      curriculum: 'old',
+      subject: 'Instrumentation II',
+      year: 3,
+      part: 1,
+      programs: 'BEL, BEX, BCT',
+      years: { from: 2068, to: 2083 },
+      pages: 33,
     },
   ],
   'irrigation-and-drainage-engineering': [
@@ -1221,13 +1380,13 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
   ],
   'numerical-methods': [
     {
-      url: 'https://drive.google.com/file/d/1b0K4Ugzh9YqZ0HLzLEgLCAQoRRQ8SItS/view',
+      url: 'https://drive.google.com/file/d/1XRFidKUpD8c3IM68XlNV4NfSwd4dfFW8/view',
       curriculum: 'new',
       year: 2,
       part: 1,
       programs: 'BCE',
-      years: { from: 2082, to: 2082 },
-      pages: 6,
+      years: { from: 2081, to: 2083 },
+      pages: 8,
     },
     {
       url: 'https://drive.google.com/file/d/1iT4BAMlnVQghkFIKe1UM3bmw3_B_kp_6/view',
@@ -1408,13 +1567,13 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       pages: 12,
     },
     {
-      url: 'https://drive.google.com/file/d/1FkI8CQLbb1cvdT0YTwKJN8MwFjRmz8g5/view',
+      url: 'https://drive.google.com/file/d/1qmktRPon_8kSqQQpzCCWwAuZ7CcS85Bw/view',
       curriculum: 'old',
       year: 4,
       part: 1,
       programs: 'BEX, BEL',
-      years: { from: 2069, to: 2081 },
-      pages: 34,
+      years: { from: 2069, to: 2083 },
+      pages: 35,
     },
   ],
   'propagation-and-antenna': [
@@ -1465,8 +1624,28 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       years: { from: 2083, to: 2083 },
       pages: 3,
     },
+    {
+      url: 'https://drive.google.com/file/d/1Qn4DB7HyCSYtAJYDRCK9PG7FfGEKQcxA/view',
+      curriculum: 'old',
+      subject: 'Signal Analysis',
+      year: 3,
+      part: 1,
+      programs: 'BEX, BEL',
+      years: { from: 2069, to: 2082 },
+      pages: 31,
+    },
   ],
   'simulation-and-modeling': [
+    {
+      url: 'https://api.hcoe.edu.np/uploads/fca02e6e-556f-4d36-aba3-f2ef6d43abd2.pdf',
+      source: 'hcoe',
+      curriculum: 'new',
+      year: 3,
+      part: 2,
+      programs: 'BCT',
+      years: { from: 2083, to: 2083 },
+      pages: 1,
+    },
     {
       url: 'https://drive.google.com/file/d/1BILda-RLEidqTHSjkwWnWaPXCJ1MTdbn/view',
       curriculum: 'old',
@@ -1477,6 +1656,15 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
     },
   ],
   'software-engineering': [
+    {
+      url: 'https://drive.google.com/file/d/1KazVJOnrB_hUK2qRGHcK82aZ8zxRm2Jw/view',
+      curriculum: 'new',
+      year: 3,
+      part: 2,
+      programs: 'BCT',
+      years: { from: 2083, to: 2083 },
+      pages: 1,
+    },
     {
       url: 'https://drive.google.com/file/d/1M-If5d7fzoEUuYfvyGRhvkMVIvKwcYNx/view',
       curriculum: 'old',
@@ -1507,12 +1695,13 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
   ],
   'strength-of-materials': [
     {
-      url: 'https://drive.google.com/file/d/1lLOu6cCa1t_o6pWT9IllELMFzEVmTmN_/view',
+      url: 'https://drive.google.com/file/d/1Je2k7jMzWalya_BH3hSZ6hUIaEGnpH0O/view',
       curriculum: 'new',
       year: 1,
       part: 2,
       programs: 'BCE',
-      pages: 4,
+      years: { from: 2081, to: 2083 },
+      pages: 10,
     },
     {
       url: 'https://drive.google.com/file/d/1m-fFmQAX41lThmUH9SIfE19OynrnBkLn/view',
@@ -1524,15 +1713,47 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       pages: 56,
     },
   ],
+  'telecommunication-and-computer-networks': [
+    {
+      url: 'https://api.hcoe.edu.np/uploads/ad47deb1-60e7-49f6-80c4-5b9ec8903184.pdf',
+      source: 'hcoe',
+      curriculum: 'new',
+      year: 3,
+      part: 2,
+      programs: 'BEI',
+      years: { from: 2083, to: 2083 },
+      pages: 1,
+    },
+    {
+      url: 'https://drive.google.com/file/d/1VfUSWtcBz1fAf2qxoFoPdi4gBPCuZHey/view',
+      curriculum: 'old',
+      subject: 'Telecommunication',
+      year: 4,
+      part: 1,
+      programs: 'BEX',
+      years: { from: 2069, to: 2081 },
+      pages: 21,
+    },
+    {
+      url: 'https://drive.google.com/file/d/1ifsfgGFJOUAKUKIi5hoA22s6uXctfvod/view',
+      curriculum: 'old',
+      subject: 'Telecommunication',
+      year: 4,
+      part: 2,
+      programs: 'BEI',
+      years: { from: 2079, to: 2082 },
+      pages: 5,
+    },
+  ],
   'theory-of-computation': [
     {
-      url: 'https://drive.google.com/file/d/18ag2jPm-XyTYwGHG6JvqImrFCoOnpGex/view',
+      url: 'https://drive.google.com/file/d/1pHgZhG_Ab9clFZnqdDhI9AVlhjAXlnI8/view',
       curriculum: 'new',
       year: 2,
       part: 1,
       programs: 'BCT, BEI',
-      years: { from: 2081, to: 2082 },
-      pages: 4,
+      years: { from: 2081, to: 2083 },
+      pages: 5,
     },
     {
       url: 'https://drive.google.com/file/d/1phXRdqj7KeCQ3enIqeiNDQMLV-JMafjg/view',
@@ -1582,8 +1803,27 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
       programs: 'BCE',
       pages: 1,
     },
+    {
+      url: 'https://drive.google.com/file/d/11-PPc68gutFAPsRhPb3wLBOug5RKUHV8/view',
+      curriculum: 'old',
+      year: 3,
+      part: 2,
+      programs: 'BCE',
+      years: { from: 2068, to: 2082 },
+      pages: 26,
+    },
   ],
   'transportation-engineering-ii': [
+    {
+      url: 'https://api.hcoe.edu.np/uploads/a560db16-3715-4f20-b31b-ef67df42871f.pdf',
+      source: 'hcoe',
+      curriculum: 'new',
+      year: 3,
+      part: 2,
+      programs: 'BCE',
+      years: { from: 2083, to: 2083 },
+      pages: 2,
+    },
     {
       url: 'https://drive.google.com/file/d/1excqlnySZMbqRxB_yCxsA62SW6eC1Qxt/view',
       curriculum: 'old',
@@ -1614,6 +1854,15 @@ export const OLD_QUESTIONS: Record<string, Array<OldQuestionSet>> = {
     },
   ],
   'web-technologies-and-applications': [
+    {
+      url: 'https://drive.google.com/file/d/1_nCCJWGaVBxQ1cd1QgVkfTRBAizBZQ91/view',
+      curriculum: 'new',
+      year: 3,
+      part: 1,
+      programs: 'BCT',
+      years: { from: 2082, to: 2083 },
+      pages: 2,
+    },
     {
       url: 'https://drive.google.com/file/d/1fGiiue051yKtC3v8SVHXGFhlOxM73yi2/view',
       curriculum: 'old',

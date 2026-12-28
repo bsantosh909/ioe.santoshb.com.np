@@ -1,9 +1,15 @@
 import { COURSE_INDEX } from '#/data/courses.generated'
+import { MODEL_QUESTIONS } from '#/features/courses/data/model-questions'
 import { OLD_QUESTIONS } from '#/features/courses/data/old-questions'
+import { STUDY_RESOURCES } from '#/features/courses/data/study-resources'
 import { PROGRAMS } from '#/features/programs/data/programs'
 import type { ComponentType } from 'react'
 import type { MDXComponents } from 'mdx/types'
-import type { CourseMeta, OldQuestionSet } from '#/features/courses/types'
+import type {
+  CourseMeta,
+  OldQuestionSet,
+  StudyResource,
+} from '#/features/courses/types'
 import type { Curriculum } from '#/features/programs/types'
 
 type MdxModule = { default: ComponentType<{ components?: MDXComponents }> }
@@ -114,6 +120,30 @@ export class CourseHelper {
   }
 
   /**
+   * Other courses in the same semester (or elective group) of the first
+   * program that offers this one.
+   */
+  static sameSemester(slug: string): Array<CourseMeta> {
+    for (const { curriculum } of PROGRAMS) {
+      const groups = [
+        ...(curriculum?.years ?? []).flatMap((year) =>
+          year.parts.map((part) => part.subjects.map((s) => s.slug)),
+        ),
+        ...(curriculum?.electiveGroups ?? []).map((group) =>
+          group.choices.map((choice) => choice.slug),
+        ),
+      ]
+      const group = groups.find((slugs) => slugs.includes(slug))
+      if (group) {
+        return COURSE_INDEX.filter(
+          (course) => course.slug !== slug && group.includes(course.slug),
+        )
+      }
+    }
+    return []
+  }
+
+  /**
    * Whether the course has an offering matching every given filter: program
    * code and/or curriculum year. Omitted filters match anything.
    */
@@ -132,6 +162,16 @@ export class CourseHelper {
   /** Past board-exam question collections for the course, newest curriculum first. */
   static oldQuestions(slug: string): Array<OldQuestionSet> {
     return OLD_QUESTIONS[slug] ?? []
+  }
+
+  /** Links to IOE's official model questions for the course. */
+  static modelQuestions(slug: string): Array<string> {
+    return MODEL_QUESTIONS[slug] ?? []
+  }
+
+  /** Openly licensed courses and textbooks for the subject. */
+  static studyResources(slug: string): Array<StudyResource> {
+    return STUDY_RESOURCES[slug] ?? []
   }
 
   /** Overall exam-year span covered by a course's question collections. */
