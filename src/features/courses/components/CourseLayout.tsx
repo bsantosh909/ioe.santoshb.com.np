@@ -2,6 +2,7 @@ import { Outlet, getRouteApi, notFound } from '@tanstack/react-router'
 import { TabBar } from '#/components/ui/TabBar'
 import { CourseHero } from '#/features/courses/components/CourseHero'
 import { CourseHelper } from '#/features/courses/helpers/course-helper'
+import { NoteHelper } from '#/features/notes/helpers/note-helper'
 import { SeoHelper } from '#/lib/helpers/seo-helper'
 import { m } from '#/paraglide/messages.js'
 import type { CourseMeta } from '#/features/courses/types'
@@ -34,6 +35,7 @@ function courseTabHead(slug: string, tab: CourseTab) {
   const course = CourseHelper.bySlug(slug)
   if (!course) return {}
   const offerings = CourseHelper.offerings(slug)
+  const hasOldQuestions = CourseHelper.oldQuestions(slug).length > 0
   const base = `/courses/${course.slug}`
   const crumbs = [
     { label: m.nav_home(), path: '/' },
@@ -44,10 +46,16 @@ function courseTabHead(slug: string, tab: CourseTab) {
   if (tab === 'overview') {
     return {
       meta: SeoHelper.meta({
-        title: course.seoTitle ?? SeoHelper.courseOverviewTitle(course),
+        title:
+          course.seoTitle ??
+          SeoHelper.courseOverviewTitle(course, {
+            oldQuestions: hasOldQuestions,
+            modelQuestions: CourseHelper.modelQuestions(slug).length > 0,
+            notes: NoteHelper.forCourse(slug).length > 0,
+          }),
         description:
           course.seoDescription ??
-          SeoHelper.courseDescription(course, offerings),
+          SeoHelper.courseDescription(course, offerings, hasOldQuestions),
         path: base,
         type: 'article' as const,
       }),
@@ -79,6 +87,7 @@ function courseTabHead(slug: string, tab: CourseTab) {
               course,
               CourseHelper.oldQuestionYears(course.slug),
               CourseHelper.oldQuestions(course.slug).length,
+              CourseHelper.modelQuestions(course.slug).length > 0,
             ),
           crumb: m.tab_old_questions(),
         }

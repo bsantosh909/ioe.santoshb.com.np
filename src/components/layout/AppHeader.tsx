@@ -40,7 +40,7 @@ export function AppHeader() {
 
   return (
     <header
-      className={`transition-surface sticky top-0 z-40 border-b text-surface backdrop-blur-md ${
+      className={`transition-surface sticky top-0 z-40 border-b text-surface before:absolute before:inset-0 before:-z-10 before:backdrop-blur-md ${
         raised
           ? 'border-surface/10 bg-primary/90 shadow-card-lg'
           : 'border-transparent bg-primary'

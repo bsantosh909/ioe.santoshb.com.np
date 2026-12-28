@@ -21,7 +21,11 @@ export function OldQuestionSetCard({
       ? `${FormatHelper.yearLabel(set.year)}, ${FormatHelper.semesterLabel(set.part)}`
       : m.table_elective(),
     set.programs,
-    set.pages != null ? m.oldq_pages({ count: set.pages }) : undefined,
+    set.pages === 1
+      ? m.oldq_page_one()
+      : set.pages != null
+        ? m.oldq_pages({ count: set.pages })
+        : undefined,
   ].filter((detail): detail is string => Boolean(detail))
   const years = FormatHelper.examYears(set.years)
 
@@ -49,7 +53,7 @@ export function OldQuestionSetCard({
             ) : null}
           </div>
           <h3 className="text-lg font-semibold text-ink">
-            {m.oldq_set_title({ course: courseTitle })}
+            {m.oldq_set_title({ course: set.subject ?? courseTitle })}
           </h3>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {details.map((detail) => (

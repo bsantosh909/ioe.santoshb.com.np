@@ -197,6 +197,7 @@ export class SeoHelper {
   static courseDescription(
     course: CourseMeta,
     offerings: Array<CourseOffering>,
+    hasOldQuestions: boolean,
   ): string {
     const placement = offerings
       .filter((offering) => !offering.elective)
@@ -208,9 +209,10 @@ export class SeoHelper {
         ),
       )
       .join(', ')
-    const intro = m.seo_course_intro({
-      title: `${course.title}${course.code ? ` (${course.code})` : ''}`,
-    })
+    const title = `${course.title}${course.code ? ` (${course.code})` : ''}`
+    const intro = hasOldQuestions
+      ? m.seo_course_intro({ title })
+      : m.seo_course_intro_plain({ title })
     return SeoHelper.clip(
       placement
         ? m.seo_course_offered({ intro, placement })
@@ -218,11 +220,20 @@ export class SeoHelper {
     )
   }
 
-  /** Overview title, aimed at "<course> ioe syllabus / old questions" searches. */
-  static courseOverviewTitle(course: CourseMeta): string {
+  /** Overview title promising only what the course has, aimed at "<course> ioe syllabus / old questions" searches. */
+  static courseOverviewTitle(
+    course: CourseMeta,
+    has: { oldQuestions: boolean; modelQuestions: boolean; notes: boolean },
+  ): string {
     return SeoHelper.fitTitle([
-      m.seo_course_overview_title_full({ title: course.title }),
-      m.seo_course_overview_title_short({ title: course.title }),
+      ...(has.oldQuestions && has.notes
+        ? [m.seo_course_overview_title_full({ title: course.title })]
+        : []),
+      has.oldQuestions
+        ? m.seo_course_overview_title_short({ title: course.title })
+        : has.modelQuestions
+          ? m.seo_course_overview_title_model({ title: course.title })
+          : m.seo_course_overview_title_plain({ title: course.title }),
       ...(course.code ? [`${course.title} (${course.code})`] : []),
       course.title,
     ])
@@ -279,8 +290,15 @@ export class SeoHelper {
     course: CourseMeta,
     years: { from: number; to: number } | undefined,
     count: number,
+    hasModelQuestion: boolean,
   ): string {
-    if (count === 0) return m.seo_course_oldq_desc({ title: course.title })
+    if (count === 0) {
+      return SeoHelper.clip(
+        hasModelQuestion
+          ? m.seo_course_modelq_desc({ title: course.title })
+          : m.seo_course_oldq_desc({ title: course.title }),
+      )
+    }
     return SeoHelper.clip(
       years
         ? m.seo_course_oldq_years_desc({

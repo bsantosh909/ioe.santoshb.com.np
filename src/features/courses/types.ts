@@ -24,8 +24,12 @@ export interface CourseMeta {
 export interface OldQuestionSet {
   /** Public PDF link. */
   url: string
+  /** College hosting the PDF, when not National College of Engineering. */
+  source?: 'hcoe'
   /** `new` = 2080 curriculum revision, `old` = the previous curriculum. */
   curriculum: 'new' | 'old'
+  /** Subject name printed on the papers, when it differs from the course title. */
+  subject?: string
   /** Placement the source lists the paper under; absent for electives. */
   year?: number
   part?: 1 | 2
@@ -34,4 +38,14 @@ export interface OldQuestionSet {
   /** Exam years (Bikram Sambat) covered by the papers. */
   years?: { from: number; to: number }
   pages?: number
+}
+
+/** A free, openly licensed course or textbook. */
+export interface StudyResource {
+  title: string
+  /** Author or publisher. */
+  by: string
+  /** Creative Commons licence stated by the source. */
+  licence: string
+  url: string
 }

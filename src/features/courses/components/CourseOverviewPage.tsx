@@ -4,6 +4,8 @@ import { ButtonLink } from '#/components/ui/ButtonLink'
 import { Container } from '#/components/ui/Container'
 import { StatPill } from '#/components/ui/StatPill'
 import { OfferedInCard } from '#/features/courses/components/OfferedInCard'
+import { SameSemesterCard } from '#/features/courses/components/SameSemesterCard'
+import { StudyResourceList } from '#/features/courses/components/StudyResourceList'
 import { UnitTimeline } from '#/features/courses/components/UnitTimeline'
 import { CourseHelper } from '#/features/courses/helpers/course-helper'
 import { FormatHelper } from '#/lib/helpers/format-helper'
@@ -16,6 +18,8 @@ export function CourseOverviewPage() {
   const { course, offerings } = route.useLoaderData()
   const details = CourseHelper.details(course.slug)
   const oldQuestionCount = CourseHelper.oldQuestions(course.slug).length
+  const hasModelQuestion = CourseHelper.modelQuestions(course.slug).length > 0
+  const resources = CourseHelper.studyResources(course.slug)
 
   return (
     <Container
@@ -67,16 +71,21 @@ export function CourseOverviewPage() {
         >
           {m.course_read_syllabus()}
         </ButtonLink>
+        {resources.length > 0 ? (
+          <StudyResourceList resources={resources} />
+        ) : null}
       </div>
       <aside className="flex flex-col gap-4 lg:sticky lg:top-32">
-        {oldQuestionCount > 0 ? (
+        {oldQuestionCount > 0 || hasModelQuestion ? (
           <div className="rounded-3xl bg-pastel-mint p-5">
             <div className="mb-4 flex items-center gap-3">
               <span className="grid size-11 place-items-center rounded-2xl bg-surface text-danger shadow-card">
                 <FilePdfIcon weight="duotone" className="size-6" />
               </span>
               <span className="text-sm font-semibold text-pastel-mint-ink">
-                {FormatHelper.oldQuestionCount(oldQuestionCount)}
+                {oldQuestionCount > 0
+                  ? FormatHelper.oldQuestionCount(oldQuestionCount)
+                  : m.modelq_title()}
               </span>
             </div>
             <ButtonLink
@@ -85,11 +94,12 @@ export function CourseOverviewPage() {
               arrow
               className="w-full"
             >
-              {m.course_oldq_cta()}
+              {oldQuestionCount > 0 ? m.course_oldq_cta() : m.modelq_cta()}
             </ButtonLink>
           </div>
         ) : null}
         <OfferedInCard offerings={offerings} />
+        <SameSemesterCard slug={course.slug} />
         <div className="flex gap-3 rounded-2xl border border-accent-line bg-accent-tint p-4">
           <WarningIcon
             weight="duotone"

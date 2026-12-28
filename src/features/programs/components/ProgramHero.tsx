@@ -33,7 +33,10 @@ export function ProgramHero({ program }: { program: Program }) {
             {program.name}
           </h1>
           <p className="mt-2 max-w-xl text-lg text-muted motion-safe:animate-rise motion-safe:rise-delay-1">
-            {program.fullName}
+            {m.program_full_form({
+              code: program.code,
+              fullName: program.fullName,
+            })}
           </p>
           <div className="mt-7 flex flex-wrap gap-3 motion-safe:animate-rise motion-safe:rise-delay-2">
             <StatPill
