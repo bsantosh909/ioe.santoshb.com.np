@@ -5,10 +5,10 @@
   "author": "Santosh Bhandari",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.9.0",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=24",
-    "pnpm": ">=11"
+    "pnpm": ">=12"
   },
   "imports": {
     "#/*": "./src/*"
@@ -27,15 +27,15 @@
     "generate-sitemap": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/geist-mono": "^6.0.1",
     "@mdx-js/react": "^3.1.1",
     "@phosphor-icons/react": "^2.1.10",
     "@tailwindcss/vite": "^4.3.5",
-    "@tanstack/react-router": "^1.171.0",
-    "@tanstack/react-start": "^1.170.1",
-    "@tanstack/router-plugin": "^1.170.1",
-    "motion": "^14.14.0",
+    "@tanstack/react-router": "^1.172.1",
+    "@tanstack/react-start": "^1.170.3",
+    "@tanstack/router-plugin": "^1.170.3",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
@@ -43,7 +43,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@inlang/paraglide-js": "^2.29.3",
+    "@inlang/paraglide-js": "^3.5.1",
     "@mdx-js/rollup": "^3.1.1",
     "@tanstack/devtools-vite": "latest",
     "@tanstack/eslint-config": "latest",
@@ -51,23 +51,23 @@
     "@tanstack/react-router-devtools": "latest",
     "@tanstack/router-cli": "latest",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^22.20.7",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^9.39.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
     "gray-matter": "^4.0.3",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "nitro": "3.0.260610-beta",
+    "lint-staged": "^17.7.1",
+    "nitro": "3.0.26122300",
     "png-to-ico": "^3.0.2",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
-    "remark-mdx-frontmatter": "^5.2.0",
+    "remark-mdx-frontmatter": "^6.0.0",
     "sharp": "^0.35.6",
-    "typescript": "^5.9.3",
-    "vite": "^8.4.1"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
