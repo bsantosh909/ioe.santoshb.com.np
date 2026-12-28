@@ -6,3 +6,6 @@ src/data/courses.generated.ts
 pnpm-lock.yaml
 public/sitemap.xml
 src/paraglide
+project.inlang/cache
+project.inlang/README.md
+project.inlang/.meta.json
